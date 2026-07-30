@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Absensi Sekolah</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <header>
+    <h1>Absensi Sekolah</h1>
+    <small id="appRole">Mode: Offline Demo</small>
+  </header>
+
+  <main>
+    <section id="loginSection" class="card">
+      <h2>Login / Pilih Peran</h2>
+      <label>Nama
+        <input id="nameInput" placeholder="Nama lengkap" />
+      </label>
+      <label>Peran
+        <select id="roleSelect">
+          <option value="teacher">Guru</option>
+          <option value="student">Siswa</option>
+        </select>
+      </label>
+      <label>Kelas (opsional)
+        <input id="classInput" placeholder="Contoh: 10A" />
+      </label>
+      <button id="loginBtn">Masuk</button>
+    </section>
+
+    <section id="absenSection" class="card hidden">
+      <h2>Absensi</h2>
+      <div class="info">
+        <div><strong>Nama:</strong> <span id="userName"></span></div>
+        <div><strong>Peran:</strong> <span id="userRole"></span></div>
+        <div><strong>Kelas:</strong> <span id="userClass"></span></div>
+      </div>
+
+      <div class="actions">
+        <button id="checkInBtn">Absen Masuk</button>
+        <button id="showListBtn">Lihat Rekap</button>
+        <button id="logoutBtn" class="danger">Keluar</button>
+      </div>
+
+      <div id="cameraWrap" class="hidden">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" class="hidden"></canvas>
+        <button id="captureBtn">Ambil Foto</button>
+      </div>
+
+      <div id="status"></div>
+    </section>
+
+    <section id="listSection" class="card hidden">
+      <h2>Rekap Absensi</h2>
+      <div class="listControls">
+        <input id="filterName" placeholder="Cari nama..." />
+        <select id="filterRole">
+          <option value="">Semua peran</option>
+          <option value="teacher">Guru</option>
+          <option value="student">Siswa</option>
+        </select>
+        <button id="printBtn">Cetak / Print</button>
+      </div>
+      <table id="attendanceTable">
+        <thead>
+          <tr><th>Waktu</th><th>Nama</th><th>Peran</th><th>Kelas</th><th>Lokasi</th><th>Foto</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button id="backBtn">Kembali</button>
+    </section>
+  </main>
+
+  <footer>
+    <small>Demo PWA Absensi — dibuat cepat</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(e => console.log('SW failed', e));
+    }
+  </script>
+</body>
+</html>
